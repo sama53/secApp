@@ -1,0 +1,10 @@
+
+<div class="grid">
+  @for (movie of recommendedMovies; track movie.id) {
+    <div class="card">
+      <img [src]="imgBaseUrl + movie.poster_path" [alt]="movie.title || movie.name">
+      <h3>{{ movie.title || movie.name }}</h3>
+      <p>{{ movie.overview.slice(0, 100) }}...</p>
+    </div>
+  }
+</div>

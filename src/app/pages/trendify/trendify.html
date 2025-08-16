@@ -1,0 +1,41 @@
+<div class="container">
+  <h2>Trending Movies & TV Shows</h2>
+  <div class="grid">
+    @for (movie of trendingMovies; track movie.id) {
+      <div class="card">
+        <img [src]="imgBaseUrl + movie.poster_path" [alt]="movie.title || movie.name">
+        <h3>{{ movie.title || movie.name }}</h3>
+        <p>{{ movie.overview.slice(0, 100) }}...</p>
+      </div>
+    }
+  </div>
+
+
+
+<div class="container recommendation-section">
+  <hr>
+  <h2>Recommended For You</h2>
+
+
+  @defer (on viewport) {
+  <div class="grid">
+    
+  </div>
+    <app-recommendation></app-recommendation>
+  } @placeholder {
+   
+    <div class="placeholder-box">
+      <p>Scroll down to see recommendations...</p>
+    </div>
+  } @loading (minimum 1s) {
+  
+    <div class="placeholder-box">
+      <p>Loading recommendations...</p>
+    </div>
+  } @error {
+    <div class="placeholder-box">
+      <p>Sorry, failed to load recommendations.</p>
+    </div>
+  }
+</div>
+</div>
